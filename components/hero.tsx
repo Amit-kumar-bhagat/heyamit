@@ -78,10 +78,14 @@ export function Hero() {
 
       {/* Floating design elements - hidden on small screens to avoid overflow */}
       <motion.div
-        className="pointer-events-none absolute left-[10%] top-[20%] hidden h-32 w-32 rounded-full border border-primary/10 sm:block"
-        animate={{ y: [0, -20, 0], rotate: [0, 90, 0] }}
-        transition={{ duration: 12, repeat: Infinity, ease: "easeInOut" }}
-      />
+        className="absolute left-[10%] top-[20%] hidden h-32 w-32 sm:block"
+      >
+        <img
+          src="/logo.webp"
+          alt="Logo"
+          className="h-full w-full rounded-full object-cover shadow-lg ring-2 ring-primary/20"
+        />
+      </motion.div>
       <motion.div
         className="pointer-events-none absolute right-[15%] bottom-[25%] hidden h-20 w-20 border border-primary/10 sm:block"
         animate={{ y: [0, 15, 0], rotate: [0, -45, 0] }}
@@ -107,24 +111,14 @@ export function Hero() {
             </motion.p>
 
             {/* Name with staggered letter reveal */}
-            <div className="overflow-hidden">
+            <div className="overflow-hidden pb-1">
               <motion.h1
                 className="text-balance text-4xl font-bold leading-tight tracking-tight text-foreground sm:text-5xl md:text-7xl"
                 initial={{ y: "100%", opacity: 0 }}
                 animate={mounted ? { y: "0%", opacity: 1 } : undefined}
                 transition={{ duration: 0.9, delay: 0.2, ease }}
               >
-                Amit Kumar
-              </motion.h1>
-            </div>
-            <div className="-mt-4 overflow-hidden">
-              <motion.h1
-                className="text-balance text-4xl font-bold leading-tight tracking-tight text-primary sm:text-5xl md:text-7xl"
-                initial={{ y: "100%", opacity: 0 }}
-                animate={mounted ? { y: "0%", opacity: 1 } : undefined}
-                transition={{ duration: 0.9, delay: 0.35, ease }}
-              >
-                Bhagat
+                Amit Kumar <span className="text-primary">Bhagat</span>
               </motion.h1>
             </div>
 

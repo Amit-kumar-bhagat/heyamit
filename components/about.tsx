@@ -4,6 +4,7 @@ import { useRef } from "react"
 import { motion, useInView } from "framer-motion"
 import { SectionHeading } from "./section-heading"
 import { Reveal, Parallax } from "./motion"
+import { CountingAnimation } from "./counting-animation"
 
 const skills = [
   {
@@ -103,7 +104,7 @@ export function About() {
                       ease: [0.22, 1, 0.36, 1],
                     }}
                   >
-                    {stat.value}
+                    <CountingAnimation value={parseFloat(stat.value)} delay={i * 0.12} inView={statsInView} />{stat.value.includes("+") && "+"}
                   </motion.span>
                   <span className="mt-1 block font-mono text-[10px] tracking-wider uppercase text-muted-foreground">
                     {stat.label}
